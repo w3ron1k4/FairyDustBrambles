@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ControllerPink
+  m_Controller: {fileID: 9100000, guid: 3509a027e22e2459f8a7e714ca7b3838, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 2d9600410ac1a4cabba13d34628b56c7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9337e2a6588204d01a132a04e63d06fc, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: fbc1b9fbc1f6a42c58716d784e934f3b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6f4499daa88fd46f592ef418e349252b, type: 2}
