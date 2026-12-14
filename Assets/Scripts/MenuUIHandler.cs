@@ -4,35 +4,17 @@ using System.Collections;
 
 public class MenuUIHandler : MonoBehaviour
 {
-    private AudioSource controlAudio;
     public AudioClip audioClick;
 
-    void Start()
-    {
-        controlAudio = GetComponent<AudioSource>();
-    }
-    
     public void changeScene()
     {
-        StartCoroutine(WaitToChange());
+        SoundFxPlayer.PlaySoundFx(SoundFxPlayer.instance.soundFX, audioClick, 1.0f);
+        SceneManager.LoadScene(1);
     }
 
     public void OpenSettings()
     {
-        StartCoroutine(WaitToOpen());
-    }
-
-    private IEnumerator WaitToOpen()
-    {
-        SoundFxPlayer.PlaySoundFx(controlAudio, audioClick, 1.0f);
-        yield return new WaitForSeconds(audioClick.length);
+        SoundFxPlayer.PlaySoundFx(SoundFxPlayer.instance.soundFX, audioClick, 1.0f);
         SceneManager.LoadScene(2);
-    }
-
-    private IEnumerator WaitToChange()
-    {
-        SoundFxPlayer.PlaySoundFx(controlAudio, audioClick, 1.0f);
-        yield return new WaitForSeconds(audioClick.length);
-        SceneManager.LoadScene(1);
     }
 }

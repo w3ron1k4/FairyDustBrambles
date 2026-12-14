@@ -20,13 +20,7 @@ public class SettingsUIHandler : MonoBehaviour
 
     public void BackToMenu()
     {
-        StartCoroutine(WaitToExit());
-    }
-
-    private IEnumerator WaitToExit()
-    {
-        SoundFxPlayer.PlaySoundFx(settingsAudio, audioClick, 1.0f);
-        yield return new WaitForSeconds(audioClick.length);
+        SoundFxPlayer.PlaySoundFx(SoundFxPlayer.instance.soundFX, audioClick, 1.0f);
         SceneManager.LoadScene(0);
     }
 

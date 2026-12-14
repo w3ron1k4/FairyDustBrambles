@@ -2,7 +2,25 @@ using UnityEngine;
 
 public class SoundFxPlayer : MonoBehaviour
 {
-    public static bool soundFxOn = true;
+
+    public static SoundFxPlayer instance;
+    public AudioSource soundFX;
+    public static bool soundFxOn;
+
+    void Awake()
+    {
+        soundFxOn = true;
+
+        if( instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        soundFX = GetComponent<AudioSource>();
+        DontDestroyOnLoad(gameObject);
+    }
 
     public static void PlaySoundFx(AudioSource source, AudioClip clip, float volume = 1f)
     {

@@ -38,25 +38,13 @@ public class GameControl : MonoBehaviour
 
     public void RestartGame()
     {
-        StartCoroutine(WaitToRestart());
+        SoundFxPlayer.PlaySoundFx(SoundFxPlayer.instance.soundFX, audioClick, 1.0f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void ExitGameMode()
     {
-        StartCoroutine(WaitToExit());
-    }
-
-    private IEnumerator WaitToRestart()
-    {
-        SoundFxPlayer.PlaySoundFx(controlAudio, audioClick, 1.0f);
-        yield return new WaitForSeconds(audioClick.length);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    private IEnumerator WaitToExit()
-    {
-        SoundFxPlayer.PlaySoundFx(controlAudio, audioClick, 1.0f);
-        yield return new WaitForSeconds(audioClick.length);
+        SoundFxPlayer.PlaySoundFx(SoundFxPlayer.instance.soundFX, audioClick, 1.0f);
         SceneManager.LoadScene(0);
     }
 }
